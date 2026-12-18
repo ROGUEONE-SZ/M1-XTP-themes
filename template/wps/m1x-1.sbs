@@ -1,0 +1,25 @@
+# M1-XTP theme 1 - header shown above every menu
+%Fl(2,13-Heros-Bold.fnt)
+%xl(P,play.bmp,0,0)
+%xl(B,batt.bmp,0,0)
+%xl(R,rule.bmp,0,0)
+#
+# Menus and lists use everything below the 29 px header
+%Vi(-,0,31,-,-,1)
+#
+# Accent rule under the header (an image, so it is redrawn on every refresh)
+%V(0,29,320,2,-)
+%xd(R)
+#
+# Left: play triangle while music plays (stop|play|pause)
+%V(10,9,10,10,-)
+%?mp<|%xd(P)|>
+#
+# Centre: menu title, "M1-XTP" on the main menu
+%V(40,6,240,16,2)
+%ac%?if(%Lt,=,Rockbox)<M1-XTP|%Lt>
+#
+# Right: battery outline with a fill bar inside
+%V(284,8,26,12,-)
+%xd(B)
+%bl(3,3,17,6,battfill.bmp)

@@ -1,0 +1,58 @@
+# M1-XTP theme 1 - Now Playing
+%wd
+%Fl(2,13-Heros-Bold.fnt)
+%Fl(3,11-Heros-Bold.fnt)
+%Fl(4,18-Heros-Bold.fnt)
+%Fl(5,14-Heros-Regular.fnt)
+%Fl(6,10-Heros-Bold.fnt)
+%xl(T,pbtrack.bmp,0,0)
+%xl(N,noart.bmp,0,0)
+%xl(V,vtrack.bmp,0,0)
+%xl(L,spk_lo.bmp,0,0)
+%xl(H,spk_hi.bmp,278,0)
+#
+# Header: title left, track count right, accent rule below
+%V(0,0,320,31,-)
+%dr(0,29,320,2,FF6A13)
+%V(12,6,170,16,2)
+%alNow Playing
+%V(190,7,118,14,3)
+%ar%pp of %pe
+#
+# Album art, or the record tile when a track has none
+%?C<%Vd(a)|%Vd(n)>
+%Cl(0,0,106,106,c,c)
+%Vl(a,13,42,106,106,-)
+%Cd
+%Vl(n,13,42,106,106,-)
+%xd(N)
+#
+# Title, artist, album
+%V(132,42,176,22,4)
+%s%al%?it<%it|%fn>
+%V(132,66,176,17,5)%Vf(5E5E5E)
+%s%al%?ia<%ia|%?iA<%iA>>
+%V(132,84,176,17,5)%Vf(5E5E5E)
+%s%al%?id<%id>
+#
+# Format badge: 2 px accent border, e.g. "FLAC 16/44.1"
+%V(132,106,88,17,-)
+%dr(0,0,88,17,FF6A13)
+%dr(2,2,84,13,FFFFFF)
+%V(134,108,84,13,6)%Vf(C24A00)
+%ac%fc %?fd<%fd/|>%fk
+#
+# Bottom: progress bar and times, or the volume bar while the wheel
+# changes the volume (hidden 1.5 s after the last change)
+%?mv(1.5)<%Vd(v)|%Vd(p)>
+#
+# Progress bar on a light track, elapsed left, remaining right
+%Vl(p,13,196,294,10,-)
+%pb(0,3,294,6,pbfill.bmp,backdrop,T)
+%Vl(p,13,210,294,14,3)
+%al%pc%ar-%pr
+#
+# Volume bar: quiet speaker, accent bar, loud speaker
+%Vl(v,13,196,294,28,-)
+%xd(L)%xd(H)
+%pv(20,3,254,6,vfill.bmp,backdrop,V)
