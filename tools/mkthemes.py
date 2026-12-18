@@ -45,8 +45,8 @@ COLOURS = [
     ('White on Silver', 'white-silver', 'FFFFFF', 'silver', None),
     ('Black on White', 'black-white', '1C1C1E', 'white', None),
     ('White on Black', 'white-black', 'F2F0EC', 'black', None),
-    ('Grey on White', 'grey-white', '8E8E93', 'white', None),
-    ('Grey on Black', 'grey-black', '8E8E93', 'black', None),
+    ('Gray on White', 'gray-white', '8E8E93', 'white', None),
+    ('Gray on Black', 'gray-black', '8E8E93', 'black', None),
     ('Silver on Black', 'silver-black', 'C7CACF', 'black', None),
 ]
 DARK_TEXT, LIGHT_TEXT = '151515', 'FFFFFF'
