@@ -302,12 +302,12 @@ DJ_W, DJ_HEAD_H, DJ_REC_H = 75, 41, 57
 DJ_H = DJ_HEAD_H + DJ_REC_H
 
 
-EYES_ON_NEUTRAL = '3F7FE0'   # the original iPod blue
+EYES_ON_NEUTRAL = '2F5BFF'   # M1-XTP's cobalt
 
 
 def eyes(accent):
     """a visible accent: the theme's, unless it's white, silver, grey or black,
-    when it's the original iPod blue (the droid's stripe is cobalt either way).
+    when it's M1-XTP's cobalt.
     accent: 'RRGGBB' or (r, g, b); returns the same kind."""
     rgb = accent if isinstance(accent, tuple) else tuple(int(accent[i:i + 2], 16) for i in (0, 2, 4))
     if max(rgb) - min(rgb) >= 40:

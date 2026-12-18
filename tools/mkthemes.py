@@ -25,9 +25,8 @@ BASES = {
     'silver': dict(bg='DCDEE2', fg='151515', muted='4F5257', track='C3C6CB', batt='0F7A3E',
                    m_bg='DCDEE2', m_muted='55585D', m_tile='CBCED3', m_track='C4C7CC'),
 }
-# The original iPod's highlight: a blue bar lighter at the top (start, end); the middle for flat uses
-IPOD_BLUE = ('6FA8F2', '2B66D2')
-IPOD_BLUE_MID = '3F7FE0'
+# Classic Blue: M1-XTP's own cobalt, flat (2026-12-17: replaces a gradient bar and the old colour name)
+CLASSIC_BLUE = '2F5BFF'
 
 # name, slug, accent, base, accent at the bottom of a selected row (a gradient) or None
 COLOURS = [
@@ -40,9 +39,8 @@ COLOURS = [
     ('Red on White', 'red-white', 'C62828', 'white', None),
     ('Yellow on Black', 'yellow-black', 'FFC21A', 'black', None),
     ('Purple on White', 'purple-white', '6A3FC4', 'white', None),
-    # iPod looks (2026-12-12)
-    ('iPod Blue on White', 'ipodblue-white', IPOD_BLUE[0], 'white', IPOD_BLUE[1]),
-    ('iPod Blue on Silver', 'ipodblue-silver', IPOD_BLUE[0], 'silver', IPOD_BLUE[1]),
+    ('Classic Blue on White', 'classicblue-white', CLASSIC_BLUE, 'white', None),
+    ('Classic Blue on Silver', 'classicblue-silver', CLASSIC_BLUE, 'silver', None),
     ('Black on Silver', 'black-silver', '1C1C1E', 'silver', None),
     ('White on Silver', 'white-silver', 'FFFFFF', 'silver', None),
     ('Black on White', 'black-white', '1C1C1E', 'white', None),
@@ -98,7 +96,7 @@ def readable_accent(accent, bg):
 
 def flat(accent, accent2):
     """one colour for things drawn flat (badges, Modern's pill) when the bar is a gradient"""
-    return IPOD_BLUE_MID if accent2 else accent
+    return accent
 
 
 def gradient(accent, accent2, h):
@@ -181,7 +179,7 @@ def classic(rb, name, slug, accent, base_name, accent2=None):
     B = BASES[base_name]
     bg, fg, muted, track, batt = B['bg'], B['fg'], B['muted'], B['track'], B['batt']
     mid = flat(accent, accent2)          # everything but the selected bar uses one colour
-    sel = LIGHT_TEXT if accent2 else sel_text(mid)   # white on the iPod blue, as on the original
+    sel = LIGHT_TEXT if accent2 else sel_text(mid)
     badge = readable_accent(mid, bg)
     base = f"{BRAND['base']}-classic-{slug}"
     img = f'{rb}/wps/{base}'
@@ -377,8 +375,8 @@ CASSETTE = [  # from the design canvas, Theme 10
     dict(name='Dark', slug='dark', bg='1E1A16', fg='F3E9D2', muted='B3A58F', accent='E07B39',
          sel='1E1A16', shell='4A3F34', shell_text='F3E9D2', label='F3E9D2', reel='E07B39'),
     # more tapes (2026-12-12)
-    dict(name='Chrome', slug='chrome', bg='E3E5E8', fg='1C1D20', muted='55585D', accent=IPOD_BLUE_MID,
-         sel='FFFFFF', shell='A7ABB1', shell_text='1C1D20', label='F7F7F5', reel=IPOD_BLUE_MID),
+    dict(name='Chrome', slug='chrome', bg='E3E5E8', fg='1C1D20', muted='55585D', accent=CLASSIC_BLUE,
+         sel='FFFFFF', shell='A7ABB1', shell_text='1C1D20', label='F7F7F5', reel=CLASSIC_BLUE),
     dict(name='Black and Red', slug='black-red', bg='111111', fg='EDEDED', muted='A0A0A0', accent='E0393B',
          sel='FFFFFF', shell='2B2B2B', shell_text='EDEDED', label='EDEDED', reel='E0393B'),
     dict(name='Blue', slug='blue', bg='182131', fg='E8EEF7', muted='9AA8BD', accent='4C9BFF',
